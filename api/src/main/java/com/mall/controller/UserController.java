@@ -1,13 +1,11 @@
 package com.mall.controller;
 
-import com.mall.entity.User;
 import com.mall.service.UserService;
 import com.mall.vo.ResultVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -27,7 +25,8 @@ public class UserController {
     })
     @GetMapping("/login")
     public ResultVO login(@RequestParam("username") String username, @RequestParam("password") String password) {
-        return userService.checkLogin(username, password);
+        ResultVO user = userService.checkLogin(username, password);
+        return user;
     }
 
     @ApiOperation(value = "用户注册")
@@ -37,7 +36,6 @@ public class UserController {
     })
     @PostMapping("/register")
     public ResultVO register(String username, String password) {
-        ResultVO user = userService.userRegister(username, password);
-        return user;
+        return userService.userRegister(username, password);
     }
 }
