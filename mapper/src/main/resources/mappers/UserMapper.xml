@@ -6,16 +6,46 @@
 
 <mapper namespace="com.mall.dao.UserDAO">
 
+<!--    <resultMap id="userMap" type="com.mall.entity.User">-->
+<!--        <id column="id" property="id" />-->
+<!--        <result column="username" property="username" />-->
+<!--        <result column="password" property="password" />-->
+<!--        <result column="sex" property="sex" />-->
+<!--        <result column="avatar_url" property="avatar_url" />-->
+<!--    </resultMap>-->
+
+<!--    <select id="queryUserByName" resultMap="userMap">-->
+<!--        select id, username, password, sex, avatar_url from user where username=#{username};-->
+<!--    </select>-->
+
+    <insert id="insertUser">
+        insert into users(username, password, user_img, user_regtime, user_modtime) values (
+        #{username},
+        #{password},
+        #{userImg},
+        #{userRegtime},
+        #{userModtime}
+        )
+    </insert>
+
     <resultMap id="userMap" type="com.mall.entity.User">
-        <id column="id" property="id" />
+        <id column="user_id" property="userId" />
         <result column="username" property="username" />
         <result column="password" property="password" />
-        <result column="sex" property="sex" />
-        <result column="avatar_url" property="avatar_url" />
+        <result column="nickname" property="nickname" />
+        <result column="realname" property="realname" />
+        <result column="user_mobile" property="userMobile" />
+        <result column="user_email" property="userEmail" />
+        <result column="user_birth" property="userBirth" />
+        <result column="user_regtime" property="userRegtime" />
+        <result column="user_modtime" property="userModtime" />
+        <result column="user_img" property="userImg" />
     </resultMap>
 
     <select id="queryUserByName" resultMap="userMap">
-        select id, username, password, sex, avatar_url from user where username=#{username};
+        select user_id, username, password, nickname, realname, user_mobile, user_email,
+        user_birth, user_regtime, user_modtime, user_img
+        from users where username=#{username}
     </select>
 
 </mapper>
